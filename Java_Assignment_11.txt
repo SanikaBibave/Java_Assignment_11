@@ -1,0 +1,257 @@
+PART-A THEORY QUESTION
+1) What is the Collection Framework?
+* Java Collection Framework (JCF) is a set of classes and interfaces.
+* It is used to store and manipulate groups of objects.
+* It provides ready-made data structures.
+* It reduces programming effort.
+* It increases code reusability.
+* It provides standard methods like add(), remove(), size().
+* It supports dynamic memory allocation.
+* It provides sorting and searching utilities.
+* It improves performance using optimized algorithms.
+* It is available in java.util package.
+2) Interfaces of the Collection Framework
+* Collection – Root interface of collection hierarchy.
+* List – Ordered collection (duplicates allowed).
+* Set – Unordered collection (no duplicates).
+* Queue – Used for FIFO operations.
+* Deque – Double-ended queue.
+* Map – Stores key-value pairs.
+* SortedSet – Set with sorted elements.
+* NavigableSet – Extended SortedSet.
+* SortedMap – Sorted key-value pairs.
+* Iterator – Used to traverse collection.
+3)Difference Between Collection and Collections
+Basis
+Collection
+Collections
+Type
+Interface
+Utility Class
+Package
+java.util
+java.util
+Purpose
+Used to store group of objects
+Provides utility methods
+Usage
+Implemented by List, Set, QueueUsed for sorting and operations
+Methods Type
+Abstract methods
+Static methods
+Example Methods
+add(), remove(), size()
+sort(), reverse(), shuffle()
+Object Creation
+Cannot create object directlyNo object needed (static methods)
+Part of Hierarchy
+Yes
+No
+Works On
+Data structures
+Collection objects
+4)Difference Between List, Set, and Map
+Basis
+List
+Set
+Map
+Definition
+Ordered collection
+Unordered collection
+Key-value pair collection
+Duplicates
+Allowed
+Not allowed
+Keys not allowed
+Null Values
+Multiple nulls allowedOnly one null allowed
+One null key allowed
+Order
+Maintains insertion order
+No guarantee (HashSet)
+No guarantee (HashMap)
+Index
+YesNo
+No index
+Access Method
+getIterator
+get5) What is ArrayList?
+* ArrayList is a class in java.util.
+* It implements List interface.
+* It uses dynamic array internally.
+* It allows duplicate elements.
+* It maintains insertion order.
+* It allows null values.
+* It is not synchronized.
+* It provides fast random access.
+* It automatically resizes.
+* It is widely used for storing data dynamically.
+PART-B PRACTICLE QUESTIONS
+1) Program to Find Second Largest Element in an Array
+import java.util.Scanner;
+
+public class SecondLargest {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter size of array: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter elements:");
+        for(int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int largest = arr[0];
+        int secondLargest = arr[0];
+
+        for(int i = 1; i < n; i++) {
+            if(arr[i] > largest) {
+                secondLargest = largest;
+                largest = arr[i];
+            } else if(arr[i] > secondLargest && arr[i] != largest) {
+                secondLargest = arr[i];
+            }
+        }
+
+        System.out.println("Second Largest Element: " + secondLargest);
+    }
+}
+2)Program to Sort Array in Ascending Order
+import java.util.Scanner;
+
+public class AscendingSort {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter size of array: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter elements:");
+        for(int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        for(int i = 0; i < n-1; i++) {
+            for(int j = 0; j < n-i-1; j++) {
+                if(arr[j] > arr[j+1]) {
+                    int temp = arr[j];
+                    arr[j] = arr[j+1];
+                    arr[j+1] = temp;
+                }
+            }
+        }
+
+        System.out.println("Array in Ascending Order:");
+        for(int i = 0; i < n; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+3)Program to Sort Array in Descending Order
+import java.util.Scanner;
+
+public class DescendingSort {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter size of array: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter elements:");
+        for(int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        for(int i = 0; i < n-1; i++) {
+            for(int j = 0; j < n-i-1; j++) {
+                if(arr[j] < arr[j+1]) {
+                    int temp = arr[j];
+                    arr[j] = arr[j+1];
+                    arr[j+1] = temp;
+                }
+            }
+        }
+
+        System.out.println("Array in Descending Order:");
+        for(int i = 0; i < n; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+
+4) Program to Rotate Array Left by n Positions
+import java.util.Scanner;
+
+public class LeftRotate {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter size of array: ");
+        int size = sc.nextInt();
+
+        int[] arr = new int[size];
+
+        System.out.println("Enter elements:");
+        for(int i = 0; i < size; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        System.out.print("Enter number of positions to rotate: ");
+        int n = sc.nextInt();
+
+        for(int i = 0; i < n; i++) {
+            int first = arr[0];
+            for(int j = 0; j < size-1; j++) {
+                arr[j] = arr[j+1];
+            }
+            arr[size-1] = first;
+        }
+
+        System.out.println("Array after Left Rotation:");
+        for(int i = 0; i < size; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+5) Program to Rotate Array Right by n Positions
+import java.util.Scanner;
+
+public class RightRotate {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter size of array: ");
+        int size = sc.nextInt();
+
+        int[] arr = new int[size];
+
+        System.out.println("Enter elements:");
+        for(int i = 0; i < size; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        System.out.print("Enter number of positions to rotate: ");
+        int n = sc.nextInt();
+
+        for(int i = 0; i < n; i++) {
+            int last = arr[size-1];
+            for(int j = size-1; j > 0; j--) {
+                arr[j] = arr[j-1];
+            }
+            arr[0] = last;
+        }
+
+        System.out.println("Array after Right Rotation:");
+        for(int i = 0; i < size; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+
